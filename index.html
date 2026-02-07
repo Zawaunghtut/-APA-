@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>တက္ကသိုလ်သုံး APA စာညွှန်းဖော်စက်</title>
+    <style>
+        :root {
+            --university-blue: #003366;
+            --academic-gold: #C19A6B;
+            --cream-bg: #F8F5E9;
+            --paper-white: #FFFFFF;
+            --dark-text: #1A1A1A;
+            --border-color: #D4AF37;
+            --shadow-color: rgba(0, 51, 102, 0.1);
+        }
+
+        body {
+            font-family: 'Padauk', 'Pyidaungsu', 'Noto Sans Myanmar', sans-serif;
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(var(--university-blue) 1px, transparent 1px);
+            background-size: 30px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--paper-white);
+            max-width: 700px;
+            width: 100%;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            border: 2px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative university-style border */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--university-blue) 0%, 
+                var(--academic-gold) 25%, 
+                var(--university-blue) 50%, 
+                var(--academic-gold) 75%, 
+                var(--university-blue) 100%);
+        }
+
+        h2 {
+            color: var(--university-blue);
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 3px double var(--academic-gold);
+            font-size: 28px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "✎";
+            position: absolute;
+            right: 10px;
+            color: var(--academic-gold);
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--university-blue);
+            font-size: 16px;
+            padding-left: 5px;
+            border-left: 4px solid var(--academic-gold);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--academic-gold);
+            box-shadow: 0 0 0 3px rgba(193, 154, 107, 0.2);
+            background-color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to bottom, var(--university-blue), #002244);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background: linear-gradient(to bottom, #004488, var(--university-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background: #F1EDE4;
+            border-left: 6px solid var(--university-blue);
+            border-radius: 4px;
+            min-height: 50px;
+            position: relative;
+            display: none;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        .output-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--dark-text);
+            padding: 10px;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            background: linear-gradient(to bottom, #2E8B57, #1F6B42);
+            font-size: 16px;
+            padding: 12px;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(to bottom, #3CB371, #2E8B57);
+        }
+
+        span.italic-bold {
+            font-weight: bold;
+            font-style: italic;
+            color: var(--university-blue);
+        }
+
+        .example {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+            padding-left: 5px;
+            font-style: italic;
+        }
+
+        .header-note {
+            text-align: center;
+            color: var(--university-blue);
+            font-size: 16px;
+            margin-bottom: 25px;
+            padding: 10px;
+            background-color: rgba(193, 154, 107, 0.1);
+            border-radius: 5px;
+            border: 1px dashed var(--academic-gold);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            input, button {
+                font-size: 16px;
+                padding: 12px;
+            }
+            
+            .output-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h2>တက္ကသိုလ်သုံး APA စာညွှန်းဖော်စက်</h2>
+    
+    <div class="header-note">
+        APA (American Psychological Association) စာညွှန်းပုံစံအတိုင်း မြန်မာစာအတွက် အဆင်သင့်ဖော်ပေးမည်
+    </div>
+
+    <div class="input-group">
+        <label>စာရေးသူ (Author)</label>
+        <input type="text" id="author" placeholder="ဥပမာ - ဒေါင်းနွယ်ဆွေ">
+        <div class="example">စာရေးသူ၏ အမည်ကို မြန်မာစာအတိုင်း ရေးပါ</div>
+    </div>
+
+    <div class="input-group">
+        <label>ခုနှစ် (Year)</label>
+        <input type="text" id="year" placeholder="ဥပမာ - ၁၉၆၁">
+        <div class="example">စာအုပ်ထုတ်ဝေသည့် ခုနှစ် (သို့) မူရင်းခုနှစ်</div>
+    </div>
+
+    <div class="input-group">
+        <label>စာအုပ်ခေါင်းစဉ် (Title)</label>
+        <input type="text" id="title" placeholder="ဥပမာ - ပုလဲနီဒါန်းကဗျာများ">
+        <div class="example">စာအုပ်၏ အပြည့်အစုံခေါင်းစဉ်</div>
+    </div>
+
+    <div class="input-group">
+        <label>ထုတ်ဝေသည့်မြို့ (City)</label>
+        <input type="text" id="city" placeholder="ဥပမာ - ရန်ကုန်">
+        <div class="example">စာအုပ်ပထမဆုံး ထုတ်ဝေသည့် မြို့</div>
+    </div>
+
+    <div class="input-group">
+        <label>ထုတ်ဝေသူ/တိုက် (Publisher)</label>
+        <input type="text" id="publisher" placeholder="ဥပမာ - ရှုမဝစာပေ">
+        <div class="example">စာအုပ်ထုတ်ဝေသူ သို့မဟုတ် စာပေတိုက်</div>
+    </div>
+
+    <button onclick="generateCitation()">APA စာညွှန်းဖော်ပါ</button>
+
+    <div id="result-area">
+        <div id="output" class="output-text"></div>
+        <button class="copy-btn" onclick="copyToClipboard()">ကလစ်ဘုတ်သို့ ကူးယူပါ</button>
+    </div>
+    <div class="footer-note">
+        ဤကိရိယာသည် တက္ကသိုလ်စာတမ်းများ၊ သုတေသနစာတမ်းများအတွက် APA စာညွှန်းပုံစံကို ဖော်ပေးပါသည်။<br>
+	© 2026 Zaw Aung Htut. All rights reserved.
+  Original Author: Saya Zaw
+    </div>
+</div>
+
+<script>
+    function generateCitation() {
+        const author = document.getElementById('author').value.trim();
+        const year = document.getElementById('year').value.trim();
+        const title = document.getElementById('title').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const publisher = document.getElementById('publisher').value.trim();
+
+        if(!author || !title) {
+            alert("စာရေးသူနှင့် ခေါင်းစဉ်ကို အနည်းဆုံး ထည့်သွင်းပေးပါ။");
+            return;
+        }
+
+        // APA Format Logic for Burmese text
+        // Using Burmese punctuation (။) and appropriate formatting
+        let citationHTML = `${author}။ (${year || 'မသိ'} )။ <span class="italic-bold">${title}</span>။ ${city || 'မသိ'}၊ ${publisher || 'မသိ'}။`;
+
+        document.getElementById('output').innerHTML = citationHTML;
+        document.getElementById('result-area').style.display = 'block';
+        
+        // Scroll to result
+        document.getElementById('result-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function copyToClipboard() {
+        const outputElement = document.getElementById('output');
+        const textToCopy = outputElement.innerText;
+        
+        navigator.clipboard.writeText(textToCopy)
+            .then(() => {
+                alert('APA စာညွှန်းကို ကလစ်ဘုတ်သို့ ကူးယူပြီးပါပြီ။');
+            })
+            .catch(err => {
+                console.error('Copy failed: ', err);
+                // Fallback method
+                const textArea = document.createElement('textarea');
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('APA စာညွှန်းကို ကလစ်ဘုတ်သို့ ကူးယူပြီးပါပြီ။');
+            });
+    }
+    
+    // Add enter key support
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateCitation();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
